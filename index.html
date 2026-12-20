@@ -1,0 +1,718 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Casa Nogal | Café y restaurante bajo un nogal, en el Centro de Durango</title>
+<meta name="description" content="Casa Nogal, café y restaurante en Calle Nogal 315, Centro de Durango. Desayunos, café, panadería y un jardín con un nogal dentro de la casa. Abierto todos los días de 8 a.m. a 10:30 p.m. Reserva al 618 143 6389.">
+<meta property="og:type" content="restaurant">
+<meta property="og:title" content="Casa Nogal · Café y restaurante">
+<meta property="og:description" content="Desayunos, café y panadería bajo un nogal, en el Centro de Durango. Reserva tu mesa al 618 143 6389.">
+<meta property="og:image" content="assets/og.jpg">
+<meta name="theme-color" content="#23301F">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Gloock&family=Instrument+Serif:ital@1&family=Manrope:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"Restaurant","name":"Casa Nogal","servesCuisine":["Mexicana","Desayunos","Café"],"telephone":"+52 618 143 6389","address":{"@type":"PostalAddress","streetAddress":"Calle Nogal 315, Zona Centro","postalCode":"34000","addressLocality":"Durango","addressRegion":"Dgo.","addressCountry":"MX"},"openingHoursSpecification":[{"@type":"OpeningHoursSpecification","dayOfWeek":["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday","Sunday"],"opens":"08:00","closes":"22:30"}],"acceptsReservations":"True","sameAs":["https://www.facebook.com/restaurantecasanogal","https://www.instagram.com/casa.nogall"],"aggregateRating":{"@type":"AggregateRating","ratingValue":"4.5","reviewCount":"408"}}
+</script>
+<style>
+:root{
+  --bosque:#23301F;--bosque2:#2D3B27;--olivo:#4F5C36;--musgo:#8C9163;--crema:#EFE6D2;--papel:#F6F1E4;--papel2:#ECE3CF;--nuez:#7B4F2E;--miel:#C9A35E;--tinta:#22261C;
+  --fd:'Gloock',Georgia,serif;--fi:'Instrument Serif',Georgia,serif;--fb:'Manrope',system-ui,sans-serif;--fm:'IBM Plex Mono',ui-monospace,monospace;
+  --pad:clamp(18px,5vw,72px);--ease:cubic-bezier(.2,.7,.2,1);--r:22px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+[hidden]{display:none!important}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{font:400 17px/1.65 var(--fb);color:var(--tinta);background:var(--papel);overflow-x:hidden}
+img{display:block;max-width:100%}
+a{color:inherit}
+button,input,select,textarea{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--miel);outline-offset:3px;border-radius:6px}
+.wrap{max-width:1280px;margin:0 auto;padding:0 var(--pad)}
+.tag{display:inline-flex;align-items:center;gap:10px;font:500 12px/1 var(--fm);letter-spacing:.16em;text-transform:uppercase;color:var(--olivo)}
+.tag::before{content:"";width:7px;height:7px;border-radius:50%;background:currentColor}
+.dark{background:var(--bosque);color:var(--crema)}
+.dark .tag{color:var(--miel)}
+h1,h2,h3{font-family:var(--fd);font-weight:400;line-height:1.02;letter-spacing:-.015em}
+h2{font-size:clamp(42px,6vw,92px)}
+em{font-family:var(--fi);font-style:italic;font-weight:400;letter-spacing:0}
+h2 em{color:var(--nuez)}
+.dark h2 em,.dark h1 em{color:var(--miel)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;padding:16px 26px;border-radius:999px;font:600 15px/1 var(--fb);text-decoration:none;border:1px solid transparent;cursor:pointer;transition:background .3s,color .3s,border-color .3s,transform .35s var(--ease)}
+.btn:hover{transform:translateY(-2px)}
+.btn svg{width:19px;height:19px;flex:none}
+.btn-miel{background:var(--miel);color:var(--bosque)}
+.btn-miel:hover{background:#d8b574}
+.btn-bosque{background:var(--bosque);color:var(--crema)}
+.btn-bosque:hover{background:var(--olivo)}
+.btn-line{border-color:currentColor}
+.dark .btn-line:hover{background:var(--crema);color:var(--bosque);border-color:var(--crema)}
+.btn-wa{background:#2f6b45;color:#fff}
+.btn-wa:hover{background:#265a39}
+
+/* capa ambiental: hojas de luz muy suaves */
+.grain{position:fixed;inset:0;pointer-events:none;z-index:1;opacity:.05;mix-blend-mode:multiply;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+
+/* ---------- navegación ---------- */
+.nav{position:fixed;top:14px;left:var(--pad);right:var(--pad);z-index:30;display:flex;align-items:center;justify-content:space-between;gap:20px;padding:10px 12px 10px 22px;border-radius:999px;color:var(--crema);transition:background .4s,box-shadow .4s}
+.nav.solid{background:rgba(35,48,31,.9);backdrop-filter:blur(12px);box-shadow:0 10px 30px -18px rgba(0,0,0,.6)}
+.logo{display:block;width:118px;height:62px;background:var(--crema);-webkit-mask:url('assets/logo.png') left center/contain no-repeat;mask:url('assets/logo.png') left center/contain no-repeat}
+.nav ul{display:flex;gap:6px;list-style:none}
+.nav ul a{display:block;text-decoration:none;font:500 14.5px/1 var(--fb);padding:11px 16px;border-radius:999px;transition:background .25s}
+.nav ul a:hover{background:rgba(239,230,210,.12)}
+.nav .btn{padding:13px 22px;font-size:14.5px}
+@media (max-width:960px){.nav ul{display:none}}
+
+/* ---------- portada: el nogal que se dibuja ---------- */
+.hero{position:relative;height:280vh;background:var(--bosque)}
+.stage{position:sticky;top:0;height:100vh;min-height:640px;overflow:hidden;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,4vw,60px);align-items:center;padding:110px var(--pad) 40px;color:var(--crema)}
+.stage::before{content:"";position:absolute;inset:0;background:radial-gradient(700px 520px at 74% 60%,rgba(201,163,94,.16),transparent 70%),radial-gradient(600px 400px at 10% 100%,rgba(79,92,54,.55),transparent 70%);pointer-events:none}
+.hero-copy{position:relative;z-index:3;max-width:600px}
+.hero h1{font-size:clamp(50px,min(6.4vw,10vh),112px);margin:20px 0 22px}
+.hero .lead{font-size:clamp(17px,1.25vw,19.5px);color:#d7cfb9;max-width:470px}
+.status{display:inline-flex;align-items:center;gap:10px;padding:9px 14px;border:1px solid rgba(239,230,210,.25);border-radius:999px;font:500 12.5px/1 var(--fm);letter-spacing:.04em;color:#e3dbc6}
+.status i{width:8px;height:8px;border-radius:50%;background:#8b8b8b}
+.status.open i{background:#8fd19e;animation:ping 2.6s infinite}
+.status.closed i{background:#e08a7a}
+@keyframes ping{0%{box-shadow:0 0 0 0 rgba(143,209,158,.55)}70%,100%{box-shadow:0 0 0 9px rgba(143,209,158,0)}}
+.quick{margin-top:30px;display:flex;align-items:stretch;gap:6px;padding:6px;background:var(--papel);border-radius:999px;color:var(--tinta);max-width:520px;box-shadow:0 20px 40px -24px rgba(0,0,0,.7)}
+.quick label{display:flex;flex-direction:column;justify-content:center;gap:2px;padding:6px 16px;border-right:1px solid rgba(34,38,28,.12);flex:1;min-width:0}
+.quick label span{font:500 10.5px/1 var(--fm);letter-spacing:.12em;text-transform:uppercase;color:#7a7766}
+.quick input,.quick select{border:0;background:none;font:600 15px/1.2 var(--fb);padding:2px 0;width:100%;min-width:0;cursor:pointer}
+.quick input:focus,.quick select:focus{outline:none}
+.quick .btn{padding:14px 22px;flex:none}
+.tree-box{position:relative;z-index:2;justify-self:center;width:min(100%,640px,calc(100vh - 150px));aspect-ratio:1}
+.arch{position:absolute;left:21%;right:21%;top:30%;bottom:2%;border-radius:999px 999px 18px 18px;overflow:hidden;background:var(--bosque2);box-shadow:inset 0 0 0 1px rgba(239,230,210,.25)}
+.arch img{width:100%;height:100%;object-fit:cover;opacity:var(--ph,0);transition:opacity .2s linear}
+.arch::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(35,48,31,.35),rgba(35,48,31,0) 40%,rgba(35,48,31,.25))}
+#tree{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+#tree .br{fill:none;stroke:var(--crema);stroke-linecap:round;stroke-dasharray:1;stroke-dashoffset:1}
+#tree .lf{fill:var(--musgo);stroke:var(--crema);stroke-width:.6;opacity:0;transform-box:fill-box;transform-origin:0% 50%}
+#tree .nut{fill:var(--miel);opacity:0}
+.cap{position:absolute;right:4%;bottom:6%;z-index:4;padding:10px 16px 11px;border-radius:999px;background:rgba(35,48,31,.8);backdrop-filter:blur(6px);font:italic 400 21px/1 var(--fi);color:var(--crema);opacity:0;transform:translateY(8px);transition:opacity .5s,transform .5s var(--ease)}
+.cap.on{opacity:1;transform:none}
+.cap b{font:500 11px/1 var(--fm);font-style:normal;letter-spacing:.14em;text-transform:uppercase;color:var(--miel);margin-right:10px}
+.scroll-hint{position:absolute;left:50%;bottom:22px;transform:translateX(-50%);z-index:3;font:500 11px/1 var(--fm);letter-spacing:.2em;text-transform:uppercase;color:rgba(239,230,210,.6);transition:opacity .4s}
+.scroll-hint i{display:block;width:1px;height:34px;margin:10px auto 0;background:linear-gradient(var(--miel),transparent);animation:drop 2s var(--ease) infinite}
+@keyframes drop{0%{transform:scaleY(0);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}51%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
+@media (max-width:720px),(orientation:portrait) and (max-width:1024px),(orientation:portrait) and (pointer:coarse),(orientation:landscape) and (pointer:coarse) and (max-height:560px),(prefers-reduced-motion:reduce){
+  .hero{height:auto}
+  .stage{position:relative;height:auto;min-height:0;display:block;padding-top:118px;padding-bottom:60px}
+  .tree-box{margin:44px auto 0;width:min(100%,520px)}
+  .arch img{opacity:1}
+  .cap{opacity:1;transform:none}
+  .scroll-hint{display:none}
+}
+@media (max-width:520px){.quick{flex-wrap:wrap;border-radius:24px}.quick label{flex:1 1 40%;border-right:0}.quick .btn{flex:1 1 100%}}
+
+/* ---------- cinta ---------- */
+.ribbon{background:var(--miel);color:var(--bosque);overflow:hidden;white-space:nowrap;padding:16px 0;border-block:1px solid rgba(35,48,31,.2)}
+.ribbon div{display:inline-flex;gap:38px;animation:run 34s linear infinite;font:400 26px/1 var(--fd)}
+.ribbon span{display:inline-flex;align-items:center;gap:38px}
+.ribbon span::after{content:"";width:9px;height:9px;border-radius:50%;background:var(--bosque)}
+@keyframes run{to{transform:translateX(-50%)}}
+body.paused .ribbon div{animation-play-state:paused}
+@media (prefers-reduced-motion:reduce){.ribbon div{animation:none}}
+
+/* ---------- la casa ---------- */
+.casa{padding:clamp(90px,11vw,150px) 0}
+.casa-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:clamp(30px,6vw,90px);align-items:end}
+.casa h2{margin:18px 0 26px}
+.casa p{color:#4a4b3d;max-width:540px;margin-bottom:14px}
+.facts{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:34px}
+.fact{background:var(--papel2);border-radius:var(--r);padding:20px 18px}
+.fact b{display:block;font:400 clamp(34px,3.6vw,50px)/1 var(--fd);color:var(--bosque)}
+.fact span{font-size:14px;color:#5f5f4e}
+.casa-ph{position:relative;display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.casa-ph figure{border-radius:var(--r);overflow:hidden;background:var(--papel2)}
+.casa-ph figure:first-child{grid-row:span 2;border-radius:999px 999px var(--r) var(--r)}
+.casa-ph img{width:100%;height:100%;object-fit:cover}
+.casa-ph .seal{position:absolute;left:-26px;bottom:24px;width:118px;height:118px;border-radius:50%;background:var(--bosque);display:grid;place-items:center;box-shadow:0 14px 30px -16px rgba(0,0,0,.6)}
+.casa-ph .seal svg{width:100%;height:100%;animation:spin 26s linear infinite}
+.casa-ph .seal text{font:500 9.5px var(--fm);letter-spacing:.28em;fill:var(--crema);text-transform:uppercase}
+.casa-ph .seal i{position:absolute;width:34px;height:34px;color:var(--miel)}
+@keyframes spin{to{transform:rotate(360deg)}}
+@media (prefers-reduced-motion:reduce){.casa-ph .seal svg{animation:none}}
+@media (max-width:900px){.casa-grid{grid-template-columns:1fr}.casa-ph .seal{left:10px}}
+@media (max-width:520px){.facts{grid-template-columns:1fr 1fr}.facts .fact:last-child{grid-column:span 2}}
+
+/* ---------- galería ---------- */
+.galeria{padding:clamp(90px,11vw,150px) 0;position:relative;overflow:hidden}
+.gal-head{display:flex;justify-content:space-between;align-items:end;gap:24px;flex-wrap:wrap;margin-bottom:34px}
+.gal-head h2{margin-top:16px}
+.gal-head p{max-width:400px;color:#cfc8b2}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:26px}
+.chip{border:1px solid rgba(239,230,210,.3);background:none;border-radius:999px;padding:11px 18px;font:600 14px/1 var(--fb);color:var(--crema);cursor:pointer;transition:background .25s,color .25s,border-color .25s}
+.chip[aria-pressed=true]{background:var(--crema);color:var(--bosque);border-color:var(--crema)}
+.bento{display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:clamp(150px,15vw,220px);grid-auto-flow:dense;gap:14px}
+.bento button{position:relative;border:0;padding:0;border-radius:var(--r);overflow:hidden;cursor:zoom-in;background:var(--bosque2);transition:opacity .45s,transform .45s var(--ease)}
+.bento button.t{grid-row:span 2}
+.bento button.w{grid-column:span 2}
+.bento button.b{grid-column:span 2;grid-row:span 2}
+.bento img{width:100%;height:100%;object-fit:cover}
+.bento button::after{content:attr(data-cap);position:absolute;left:12px;bottom:12px;padding:8px 12px;border-radius:999px;background:rgba(35,48,31,.78);backdrop-filter:blur(6px);font:500 11px/1 var(--fm);letter-spacing:.12em;text-transform:uppercase;color:var(--crema);opacity:0;transform:translateY(6px);transition:opacity .3s,transform .3s var(--ease)}
+.bento button:hover::after,.bento button:focus-visible::after{opacity:1;transform:none}
+.bento button.out{display:none}
+.bento button.fadein{animation:fadein .5s var(--ease)}
+@keyframes fadein{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+@media (max-width:860px){.bento{grid-template-columns:repeat(2,1fr);grid-auto-rows:clamp(150px,38vw,240px)}.bento button.b{grid-column:span 2}}
+.lb{position:fixed;inset:0;z-index:60;background:rgba(20,26,18,.94);display:grid;place-items:center;padding:60px 70px}
+.lb img{max-width:min(100%,1080px);max-height:calc(100vh - 120px);width:auto;height:auto;border-radius:14px}
+.lb p{position:absolute;left:0;right:0;bottom:18px;text-align:center;font:500 12px/1 var(--fm);letter-spacing:.14em;text-transform:uppercase;color:#cfc8b2}
+.lb button{position:absolute;width:52px;height:52px;border-radius:50%;border:1px solid rgba(239,230,210,.4);background:rgba(35,48,31,.6);color:var(--crema);cursor:pointer;display:grid;place-items:center}
+.lb button svg{width:20px;height:20px}
+.lb .x{top:18px;right:18px}.lb .pv{left:14px;top:50%;margin-top:-26px}.lb .nx{right:14px;top:50%;margin-top:-26px}
+@media (max-width:600px){.lb{padding:70px 12px}.lb .pv,.lb .nx{top:auto;bottom:46px}}
+
+/* ---------- menú ---------- */
+.menu{padding:clamp(90px,11vw,150px) 0}
+.menu-grid{display:grid;grid-template-columns:.8fr 1.2fr;gap:clamp(30px,6vw,90px);align-items:start}
+.menu-side{position:sticky;top:110px}
+.menu-side h2{margin:16px 0 18px}
+.menu-side p{color:#4a4b3d;max-width:400px}
+.mtabs{display:flex;flex-direction:column;gap:4px;margin-top:30px;max-width:340px}
+.mtab{display:flex;justify-content:space-between;align-items:center;text-align:left;border:0;background:none;padding:14px 18px;border-radius:14px;cursor:pointer;font:600 16px/1.2 var(--fb);color:#4a4b3d;transition:background .25s,color .25s}
+.mtab span{font:500 11px/1 var(--fm);color:#8a8775}
+.mtab[aria-selected=true]{background:var(--bosque);color:var(--crema)}
+.mtab[aria-selected=true] span{color:var(--miel)}
+.mpanel{background:#fffdf7;border:1px solid rgba(34,38,28,.1);border-radius:28px;padding:clamp(22px,3vw,40px)}
+.mpanel.show{animation:fadein .5s var(--ease)}
+.mpanel h3{font-size:clamp(30px,3vw,44px);margin-bottom:6px}
+.mpanel .note{font-size:15px;color:#6a6855;margin-bottom:14px}
+.dish{display:grid;grid-template-columns:1fr auto;gap:4px 16px;padding:16px 0;border-top:1px dashed rgba(34,38,28,.18)}
+.dish h4{font:700 17px/1.3 var(--fb)}
+.dish p{grid-column:1/-1;font-size:15px;color:#5f5f4e}
+.dish i{align-self:center;font:500 10px/1 var(--fm);font-style:normal;letter-spacing:.12em;text-transform:uppercase;background:var(--miel);color:var(--bosque);padding:6px 9px;border-radius:999px;white-space:nowrap}
+.cols{columns:2;column-gap:28px}
+.cols .dish{break-inside:avoid}
+@media (max-width:900px){.menu-grid{grid-template-columns:1fr}.menu-side{position:static}.mtabs{flex-direction:row;flex-wrap:wrap;max-width:none}.mtab{padding:11px 15px;font-size:15px;background:var(--papel2)}.mtab span{display:none}}
+@media (max-width:620px){.cols{columns:1}}
+
+/* ---------- espacios ---------- */
+.espacios{padding:0 0 clamp(90px,11vw,150px)}
+.esp-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.esp{position:relative;border-radius:var(--r);overflow:hidden;aspect-ratio:4/5;background:var(--papel2)}
+.esp:nth-child(2){border-radius:999px 999px var(--r) var(--r)}
+.esp img{width:100%;height:100%;object-fit:cover}
+.esp figcaption{position:absolute;left:14px;right:14px;bottom:14px;padding:16px 18px;border-radius:16px;background:rgba(246,241,228,.92);backdrop-filter:blur(6px)}
+.esp b{display:block;font:400 26px/1.1 var(--fd)}
+.esp span{font-size:14.5px;color:#5f5f4e}
+@media (max-width:860px){.esp-grid{grid-template-columns:1fr}.esp{aspect-ratio:4/3.4}.esp:nth-child(2){border-radius:var(--r)}}
+
+/* ---------- reservar ---------- */
+.reservar{padding:clamp(90px,11vw,150px) 0}
+.res-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:clamp(30px,6vw,90px);align-items:start}
+.reservar h2{margin:16px 0 22px}
+.reservar .intro{color:#cfc8b2;max-width:440px}
+.steps{list-style:none;margin-top:30px;display:grid;gap:12px;counter-reset:s}
+.steps li{display:flex;gap:16px;align-items:flex-start;padding:16px 18px;border:1px solid rgba(239,230,210,.18);border-radius:18px;color:#e3dbc6}
+.steps li::before{counter-increment:s;content:counter(s);flex:none;width:30px;height:30px;border-radius:50%;background:var(--miel);color:var(--bosque);display:grid;place-items:center;font:600 14px/1 var(--fb)}
+.form{background:var(--papel);color:var(--tinta);border-radius:30px;padding:clamp(22px,3vw,40px)}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.field{display:flex;flex-direction:column;gap:7px;margin-bottom:14px}
+.field label{font:500 11.5px/1 var(--fm);letter-spacing:.12em;text-transform:uppercase;color:#6a6855}
+.field input,.field select,.field textarea{width:100%;padding:14px 16px;border:1px solid rgba(34,38,28,.2);border-radius:14px;background:#fffdf7;font-size:16px;transition:border-color .2s,box-shadow .2s}
+.field textarea{min-height:90px;resize:vertical}
+.field input:focus,.field select:focus,.field textarea:focus{outline:none;border-color:var(--olivo);box-shadow:0 0 0 3px rgba(79,92,54,.18)}
+.field.bad input,.field.bad select{border-color:#a3202b;background:#fff1f1}
+.err{font-size:13.5px;color:#a3202b}
+.seg{display:flex;flex-wrap:wrap;gap:8px}
+.seg button{border:1px solid rgba(34,38,28,.2);background:#fffdf7;border-radius:999px;padding:11px 16px;font:600 14px/1 var(--fb);cursor:pointer;transition:background .25s,color .25s,border-color .25s}
+.seg button[aria-pressed=true]{background:var(--bosque);color:var(--crema);border-color:var(--bosque)}
+.form .btn{width:100%;padding:18px;margin-top:6px}
+.ok{display:none;margin-top:14px;padding:14px 16px;border-radius:14px;background:#e3eee0;color:#22472c;font-size:15px}
+.ok.show{display:block}
+.fine{margin-top:12px;font-size:14px;color:#6a6855;text-align:center}
+.callcard{display:grid;gap:12px}
+.cc-k{font:500 11.5px/1 var(--fm);letter-spacing:.12em;text-transform:uppercase;color:#6a6855}
+.cc-num{font:400 clamp(40px,5vw,62px)/1 var(--fd);color:var(--bosque)}
+.callcard .btn{width:100%;padding:18px;margin-top:6px}
+.callcard .btn svg{width:20px;height:20px}
+.hero-cta{margin-top:26px}
+@media (max-width:900px){.res-grid{grid-template-columns:1fr}}
+@media (max-width:480px){.grid2{grid-template-columns:1fr;gap:0}}
+
+/* ---------- visita ---------- */
+.visita{padding:clamp(90px,11vw,140px) 0}
+.vis-grid{display:grid;grid-template-columns:1fr 1.2fr;gap:clamp(30px,5vw,80px)}
+.visita h2{margin:16px 0 26px}
+.hours{background:var(--papel2);border-radius:var(--r);padding:8px 20px}
+.hours div{display:flex;justify-content:space-between;padding:12px 0;border-bottom:1px solid rgba(34,38,28,.1)}
+.hours div:last-child{border-bottom:0}
+.hours .today b::after{content:"Hoy";margin-left:10px;font:500 10px/1 var(--fm);letter-spacing:.12em;text-transform:uppercase;background:var(--bosque);color:var(--crema);padding:4px 8px;border-radius:999px;vertical-align:2px}
+.hours b{font-weight:600}
+.info{margin-top:24px;display:grid;gap:8px;font-size:16.5px}
+.info a{text-underline-offset:3px;text-decoration-color:rgba(79,92,54,.5)}
+.social{display:flex;gap:10px;margin-top:22px}
+.social a{width:48px;height:48px;border-radius:50%;background:var(--bosque);color:var(--crema);display:grid;place-items:center;transition:background .25s,transform .3s var(--ease)}
+.social a:hover{background:var(--olivo);transform:translateY(-2px)}
+.social svg{width:20px;height:20px}
+.map{border-radius:28px;overflow:hidden;min-height:460px;background:var(--papel2);border:1px solid rgba(34,38,28,.12)}
+.map iframe{display:block;width:100%;height:100%;min-height:460px;border:0;filter:saturate(.8) sepia(.15)}
+@media (max-width:900px){.vis-grid{grid-template-columns:1fr}.map,.map iframe{min-height:360px}}
+
+footer{background:var(--bosque);color:#bdb6a0;padding:46px var(--pad) 100px}
+.foot{max-width:1280px;margin:0 auto;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:20px;font-size:14.5px}
+.foot .logo{width:150px;height:80px}
+.fab{position:fixed;right:18px;bottom:18px;z-index:40;display:flex;align-items:center;gap:10px;padding:15px 22px 15px 18px;border-radius:999px;background:var(--bosque);color:var(--crema);text-decoration:none;font:600 15px/1 var(--fb);box-shadow:0 16px 30px -12px rgba(0,0,0,.5);transform:translateY(130px);transition:transform .45s var(--ease)}
+.fab.on{transform:none}
+.fab svg{width:20px;height:20px;color:var(--miel)}
+
+/* entradas */
+.rv{opacity:0;transform:translateY(26px);transition:opacity .9s var(--ease),transform .9s var(--ease);transition-delay:calc(var(--i,0) * 90ms)}
+.in .rv{opacity:1;transform:none}
+.leaf-line path{stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset 2.4s var(--ease) .3s}
+.in .leaf-line path{stroke-dashoffset:0}
+@media (prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;transition:none}.leaf-line path{stroke-dashoffset:0;transition:none}.status.open i{animation:none}}
+</style>
+</head>
+<body>
+<div class="grain" aria-hidden="true"></div>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="wa" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.4a.5.5 0 0 0 0-.4l-.8-1.9c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.8 11.9 11.9 0 0 0 4.6 4c1.7.7 2.4.8 3.2.7a2.8 2.8 0 0 0 1.8-1.3 2.3 2.3 0 0 0 .2-1.3c-.1-.1-.3-.2-.5-.3Z"/></symbol>
+  <symbol id="tel" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2Z"/></symbol>
+<symbol id="leaf" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" d="M12 22V9M12 9c0-4 3-6 7-6 0 4-3 7-7 6Zm0 4c0-3-2.5-5-6-5 0 3.5 2.5 5.5 6 5Zm0 4c0-2.6 2.2-4.2 5-4.2 0 2.8-2.2 4.4-5 4.2Z"/></symbol>
+</svg>
+
+<nav class="nav" aria-label="Principal">
+  <a class="logo" href="#inicio" aria-label="Casa Nogal, café y restaurante. Inicio"></a>
+  <ul>
+    <li><a href="#casa">La casa</a></li>
+    <li><a href="#galeria">Galería</a></li>
+    <li><a href="#menu">Menú</a></li>
+    <li><a href="#visita">Visítanos</a></li>
+  </ul>
+  <a class="btn btn-miel" href="#reservar">Reservar mesa</a>
+</nav>
+
+<main id="inicio">
+  <section class="hero" aria-label="Portada">
+    <div class="stage" id="stage">
+      <div class="hero-copy">
+        <span class="status" id="status" role="status"><i></i><span id="statusTxt">Todos los días · 8 a.m. a 10:30 p.m.</span></span>
+        <h1>Una casa con un <em>nogal adentro</em></h1>
+        <p class="lead">Café, desayunos y comida casera en el Centro de Durango, con un jardín donde el árbol es parte de la casa.</p>
+        <div class="hero-cta"><a class="btn btn-bosque" href="#reservar">Reservar mesa</a></div>
+      </div>
+      <div class="tree-box" id="treeBox" role="img" aria-label="Dibujo de un nogal que crece sobre una ventana en arco con la foto del jardín de Casa Nogal">
+        <div class="arch"><img src="assets/jardin.jpg" alt="" width="1080" height="1350" fetchpriority="high"></div>
+        <svg id="tree" viewBox="0 0 800 800" aria-hidden="true"></svg>
+        <div class="cap" id="cap" aria-hidden="true"><b>Calle Nogal 315</b>El jardín</div>
+      </div>
+      <div class="scroll-hint" id="hint" aria-hidden="true">Baja<i></i></div>
+    </div>
+  </section>
+
+  <div class="ribbon" aria-hidden="true"><div>
+    <span>Desayunos</span><span>Café de la casa</span><span>Panadería</span><span>Comida casera</span><span>Jardín</span><span>Menudo y barbacoa los domingos</span>
+    <span>Desayunos</span><span>Café de la casa</span><span>Panadería</span><span>Comida casera</span><span>Jardín</span><span>Menudo y barbacoa los domingos</span>
+  </div></div>
+
+  <section class="casa" id="casa">
+    <div class="wrap casa-grid">
+      <div>
+        <span class="tag rv">La casa</span>
+        <h2 class="rv" style="--i:1">Un nogal <em>dentro de la casa</em></h2>
+        <p class="rv" style="--i:2">En Casa Nogal el árbol es parte de la arquitectura. Hay mesas en el jardín, en la terraza y adentro.</p>
+        <p class="rv" style="--i:3">Aquí se viene a desayunar sin prisa, a platicar con un café o a comer en familia. Abrimos todos los días, desde temprano hasta la noche.</p>
+        <div class="facts rv" style="--i:4">
+          <div class="fact"><b data-count="4.5" data-dec="1">4.5</b><span>en Google</span></div>
+          <div class="fact"><b data-count="408">408</b><span>opiniones</span></div>
+          <div class="fact"><b>7</b><span>días a la semana</span></div>
+        </div>
+      </div>
+      <div class="casa-ph rv" style="--i:2">
+        <figure><img src="assets/jardin.jpg" alt="Jardín de Casa Nogal con plantas, enredaderas y mesas entre árboles" loading="lazy" width="1080" height="1350"></figure>
+        <figure><img src="assets/terraza.jpg" alt="Terraza con sombrillas blancas y mesas al aire libre" loading="lazy" width="1080" height="1350"></figure>
+        <figure><img src="assets/latte-arte.jpg" alt="Barista sirviendo leche sobre un latte" loading="lazy" width="1080" height="1350"></figure>
+        <div class="seal" aria-hidden="true">
+          <svg viewBox="0 0 120 120"><defs><path id="circ" d="M60 60m-44 0a44 44 0 1 1 88 0a44 44 0 1 1-88 0"/></defs><text><textPath href="#circ">Bajo el nogal · Centro · Durango ·</textPath></text></svg>
+          <i><svg viewBox="0 0 24 24" width="34" height="34"><use href="#leaf"/></svg></i>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="galeria dark" id="galeria">
+    <div class="wrap">
+      <div class="gal-head">
+        <div><span class="tag rv">Galería</span><h2 class="rv" style="--i:1">Así se vive <em>Casa Nogal</em></h2></div>
+        <p class="rv" style="--i:2">Fotos de la casa: el jardín, la barra de café y lo que sale de la cocina. Toca una para verla completa.</p>
+      </div>
+      <div class="chips rv" role="group" aria-label="Filtrar galería">
+        <button class="chip" type="button" data-f="todo" aria-pressed="true">Todo</button>
+        <button class="chip" type="button" data-f="casa" aria-pressed="false">La casa</button>
+        <button class="chip" type="button" data-f="cafe" aria-pressed="false">Café</button>
+        <button class="chip" type="button" data-f="cocina" aria-pressed="false">Cocina</button>
+        <button class="chip" type="button" data-f="barra" aria-pressed="false">Bebidas</button>
+      </div>
+      <div class="bento rv" id="bento">
+        <button type="button" class="b" data-g="casa" data-cap="El jardín"><img src="assets/jardin.jpg" alt="Jardín con enredaderas y mesas" loading="lazy" width="1080" height="1350"></button>
+        <button type="button" class="t" data-g="cafe" data-cap="Latte"><img src="assets/latte.jpg" alt="Leche formando una figura en un latte" loading="lazy" width="1080" height="1350"></button>
+        <button type="button" class="t" data-g="cocina" data-cap="Pan francés"><img src="assets/pan-frances.jpg" alt="Pan francés con frambuesas" loading="lazy" width="1080" height="1350"></button>
+        <button type="button" class="t" data-g="casa" data-cap="La terraza"><img src="assets/terraza.jpg" alt="Terraza con sombrillas" loading="lazy" width="1080" height="1350"></button>
+        <button type="button" class="t" data-g="cocina" data-cap="Enchiladas"><img src="assets/verdes.jpg" alt="Plato de enchiladas verdes con crema" loading="lazy" width="1080" height="1350"></button>
+        <button type="button" data-g="cafe" data-cap="Granos"><img src="assets/granos.jpg" alt="Granos de café saliendo de un frasco" loading="lazy" width="1080" height="1350"></button>
+        <button type="button" data-g="barra" data-cap="Coctel"><img src="assets/coctel.jpg" alt="Coctel de dos colores en copa" loading="lazy" width="1080" height="1350"></button>
+        <button type="button" class="b" data-g="cocina" data-cap="Desayuno"><img src="assets/huevos.jpg" alt="Desayuno con huevo, crema y frijoles" loading="lazy" width="1080" height="1350"></button>
+        <button type="button" class="t" data-g="casa" data-cap="Música en el jardín"><img src="assets/musica.jpg" alt="Músicos tocando en el jardín" loading="lazy" width="1080" height="1350"></button>
+        <button type="button" class="t" data-g="cafe" data-cap="Café y pan"><img src="assets/cafe-pan.jpg" alt="Capuchino, café americano y pan dulce" loading="lazy" width="1080" height="1350"></button>
+        <button type="button" data-g="cocina" data-cap="Caldo"><img src="assets/caldo.jpg" alt="Caldo de verduras con arroz y limones" loading="lazy" width="1080" height="1350"></button>
+        <button type="button" data-g="barra" data-cap="Brindis"><img src="assets/brindis.jpg" alt="Dos vasos con bebida fría brindando" loading="lazy" width="1080" height="1350"></button>
+        <button type="button" class="t" data-g="cocina" data-cap="Tacos dorados"><img src="assets/dorados.jpg" alt="Tacos dorados con cebolla morada y guacamole" loading="lazy" width="1080" height="1350"></button>
+        <button type="button" class="t" data-g="cafe" data-cap="Café recién servido"><img src="assets/cafe-olla.jpg" alt="Café servido desde una jarra en taza blanca" loading="lazy" width="1080" height="1350"></button>
+        <button type="button" class="t" data-g="cocina" data-cap="Panadería"><img src="assets/conchas.jpg" alt="Conchas de la panadería con bebidas" loading="lazy" width="1080" height="1350"></button>
+        <button type="button" class="t" data-g="casa" data-cap="Tarde en el patio"><img src="assets/patio-copas.jpg" alt="Bebidas sobre una charola en el patio" loading="lazy" width="1080" height="1350"></button>
+        <button type="button" data-g="cocina" data-cap="Enmoladas"><img src="assets/enmoladas.jpg" alt="Plato con enmoladas y crema" loading="lazy" width="1080" height="1350"></button>
+        <button type="button" data-g="cafe" data-cap="Espresso"><img src="assets/espresso.jpg" alt="Espresso saliendo de la cafetera" loading="lazy" width="1080" height="1350"></button>
+        <button type="button" class="w" data-g="cocina" data-cap="Caldo"><img src="assets/caldo-pollo.jpg" alt="Caldo de pollo con aguacate" loading="lazy" width="1080" height="1350"></button>
+        <button type="button" class="w" data-g="cafe" data-cap="Molienda"><img src="assets/molienda.jpg" alt="Café molido en el portafiltro" loading="lazy" width="1080" height="1350"></button>
+      </div>
+    </div>
+  </section>
+
+  <section class="menu" id="menu">
+    <div class="wrap menu-grid">
+      <div class="menu-side">
+        <span class="tag rv">Menú</span>
+        <h2 class="rv" style="--i:1">De la mañana <em>a la sobremesa</em></h2>
+        <p class="rv" style="--i:2">Desayunos, especialidades de la casa y panadería. Elige una sección.</p>
+        <div class="mtabs rv" style="--i:3" role="tablist" aria-label="Secciones del menú" aria-orientation="vertical">
+          <button class="mtab" role="tab" id="t1" aria-controls="p1" aria-selected="true">Desayunos <span>01</span></button>
+          <button class="mtab" role="tab" id="t2" aria-controls="p2" aria-selected="false" tabindex="-1">Especialidades <span>02</span></button>
+          <button class="mtab" role="tab" id="t3" aria-controls="p3" aria-selected="false" tabindex="-1">Lo nuevo y chilaquiles <span>03</span></button>
+          <button class="mtab" role="tab" id="t4" aria-controls="p4" aria-selected="false" tabindex="-1">Ligero y para niños <span>04</span></button>
+          <button class="mtab" role="tab" id="t5" aria-controls="p5" aria-selected="false" tabindex="-1">Panadería <span>05</span></button>
+          <button class="mtab" role="tab" id="t6" aria-controls="p6" aria-selected="false" tabindex="-1">Domingos y para acompañar <span>06</span></button>
+        </div>
+      </div>
+      <div class="rv" style="--i:2">
+        <div class="mpanel show" id="p1" role="tabpanel" aria-labelledby="t1">
+          <h3>Desayunos</h3>
+          <div class="cols">
+            <div class="dish"><h4>Huevos al gusto</h4><p>Revueltos o estrellados, con frijoles y totopos.</p></div>
+            <div class="dish"><h4>Huevos rancheros</h4></div>
+            <div class="dish"><h4>Machaca con huevo</h4><p>Natural o a la mexicana.</p></div>
+            <div class="dish"><h4>Huevos revueltos con chilorio</h4></div>
+            <div class="dish"><h4>Molletes</h4><p>Pan blanco con frijoles refritos, queso gratinado y chorizo.</p></div>
+            <div class="dish"><h4>Molletes especiales</h4><p>Con frijoles, queso gratinado y el guiso que elijas.</p></div>
+            <div class="dish"><h4>Hot cakes</h4><p>Salados, dos piezas con huevo. Dulces, tres piezas con blueberries, plátano o elote.</p></div>
+            <div class="dish"><h4>Pan francés</h4><p>Tres piezas bañadas en chocolate, lechera y frutos rojos.</p></div>
+            <div class="dish"><h4>Pan francés clásico</h4><p>Con canela y azúcar.</p></div>
+            <div class="dish"><h4>Pan francés relleno</h4><p>Crema dulce, nuez, vainilla y ate de membrillo con dátil.</p></div>
+            <div class="dish"><h4>Bisket</h4><p>Con mantequilla, queso crema y mermelada.</p></div>
+            <div class="dish"><h4>Sandwich Nogalito</h4></div>
+          </div>
+        </div>
+        <div class="mpanel" id="p2" role="tabpanel" aria-labelledby="t2" hidden>
+          <h3>Especialidades</h3><p class="note">Las combinaciones y los huevos de la casa.</p>
+          <div class="cols">
+            <div class="dish"><h4>Huevos Bravos Casa Nogal</h4></div>
+            <div class="dish"><h4>Combinación del Norte</h4></div>
+            <div class="dish"><h4>Combinación Don Marcos</h4></div>
+            <div class="dish"><h4>Combinación Sinaloa</h4></div>
+            <div class="dish"><h4>Combinación del Rancho</h4></div>
+            <div class="dish"><h4>Combinación de la Costa</h4></div>
+            <div class="dish"><h4>Huevitos la Estación</h4></div>
+            <div class="dish"><h4>Huevitos San Miguel</h4></div>
+            <div class="dish"><h4>Huevos Molinos del Rey</h4></div>
+            <div class="dish"><h4>Huevos La Labor</h4></div>
+            <div class="dish"><h4>La Milpa</h4></div>
+            <div class="dish"><h4>Benedictinos</h4><p>De salmón, de barbacoa o Selva Negra.</p></div>
+            <div class="dish"><h4>Omelettes</h4><p>De vegetales, de jamón y queso, o en salsa de tres quesos.</p></div>
+            <div class="dish"><h4>Enfrijoladas</h4></div>
+            <div class="dish"><h4>Tamal ranchero</h4></div>
+            <div class="dish"><h4>Jocoque con rajas</h4></div>
+            <div class="dish"><h4>Machacado toast</h4></div>
+            <div class="dish"><h4>Ligera toast</h4></div>
+            <div class="dish"><h4>Sandwich Croque Madame</h4></div>
+          </div>
+        </div>
+        <div class="mpanel" id="p3" role="tabpanel" aria-labelledby="t3" hidden>
+          <h3>Lo nuevo y chilaquiles</h3><p class="note">Hay chilaquiles en orden completa y media orden.</p>
+          <div class="dish"><h4>Chilaquiles</h4><p>Orden o media orden.</p></div>
+          <div class="dish"><h4>Quesabirrias</h4><i>Nuevo</i><p>Tres, con tortillas hechas a mano, doradas y rellenas de birria y queso.</p></div>
+          <div class="dish"><h4>Huevos dormidos</h4><i>Nuevo</i><p>Tortilla rellena con dos huevos estrellados sobre frijoles, cubiertos con dos guisados.</p></div>
+          <div class="dish"><h4>Campirano</h4><i>Nuevo</i><p>Cama de papa con frijoles, dos huevos estrellados con salsa mexicana y dos quesadillas.</p></div>
+          <div class="dish"><h4>Menonita toast</h4><i>Nuevo</i><p>Pan de masa madre tostado con mantequilla, huevo revuelto con chile, cebolla y aguacate.</p></div>
+          <div class="dish"><h4>Burrito de chile relleno</h4><i>Nuevo</i><p>Chile relleno envuelto en tortilla de harina con frijoles.</p></div>
+        </div>
+        <div class="mpanel" id="p4" role="tabpanel" aria-labelledby="t4" hidden>
+          <h3>Ligero y para niños</h3><p class="note">Opciones frescas y platos pequeños.</p>
+          <div class="dish"><h4>Avena con fruta</h4><p>Plátano, manzana, papaya y melón.</p></div>
+          <div class="dish"><h4>Avena con frutos secos</h4></div>
+          <div class="dish"><h4>Panini</h4><p>Jamón de pavo, aguacate, queso, lechuga, tomate y aderezo.</p></div>
+          <div class="dish"><h4>Ensalada Nogal</h4></div>
+          <div class="dish"><h4>Mini hot cakes</h4><i>Niños</i><p>Dos piezas con huevo revuelto con jamón.</p></div>
+          <div class="dish"><h4>Sandwich de jamón y queso</h4><i>Niños</i></div>
+          <div class="dish"><h4>Mini molletitos con queso</h4><i>Niños</i></div>
+          <div class="dish"><h4>Mini quesadillas de harina</h4><i>Niños</i></div>
+        </div>
+        <div class="mpanel" id="p5" role="tabpanel" aria-labelledby="t5" hidden>
+          <h3>Panadería</h3><p class="note">Para acompañar el café.</p>
+          <div class="cols">
+            <div class="dish"><h4>Conchita</h4></div>
+            <div class="dish"><h4>Rol glaseado</h4></div>
+            <div class="dish"><h4>Rol horneado con nieve</h4></div>
+            <div class="dish"><h4>Alfajor</h4></div>
+            <div class="dish"><h4>Scone</h4></div>
+            <div class="dish"><h4>Besitos de nuez</h4></div>
+            <div class="dish"><h4>Empanada de camote</h4></div>
+            <div class="dish"><h4>Galleta de avena</h4></div>
+            <div class="dish"><h4>Pan de masa madre</h4><p>Pieza entera.</p></div>
+            <div class="dish"><h4>Pan de caja</h4></div>
+            <div class="dish"><h4>Cupcake de cumpleaños</h4></div>
+          </div>
+        </div>
+        <div class="mpanel" id="p6" role="tabpanel" aria-labelledby="t6" hidden>
+          <h3>Domingos y para acompañar</h3><p class="note">Los domingos hay menudo y barbacoa.</p>
+          <div class="dish"><h4>Menudo</h4><i>Domingo</i><p>Grande o chico.</p></div>
+          <div class="dish"><h4>Barbacoa</h4><i>Domingo</i><p>Orden o media orden.</p></div>
+          <div class="cols">
+            <div class="dish"><h4>Tamal</h4></div>
+            <div class="dish"><h4>Tamal de elote gratinado</h4></div>
+            <div class="dish"><h4>Chicharrón prensado</h4></div>
+            <div class="dish"><h4>Salsa de chicharrón</h4></div>
+            <div class="dish"><h4>Rajas</h4></div>
+            <div class="dish"><h4>Papas de la casa</h4></div>
+            <div class="dish"><h4>Burrito</h4><p>Una pieza.</p></div>
+            <div class="dish"><h4>Quesadillas de harina</h4><p>Tres piezas.</p></div>
+            <div class="dish"><h4>Canasta de pan</h4></div>
+          </div>
+        </div>
+        <p class="note" style="margin-top:18px;font-size:15px;color:#6a6855">También hay café, bebidas frías y cocteles.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="espacios" aria-label="Espacios">
+    <div class="wrap esp-grid">
+      <figure class="esp rv"><img src="assets/terraza.jpg" alt="Terraza con sombrillas blancas y mesas" loading="lazy" width="1080" height="1350"><figcaption><b>La terraza</b><span>Bajo sombrillas, para desayunar al aire libre.</span></figcaption></figure>
+      <figure class="esp rv" style="--i:1"><img src="assets/jardin.jpg" alt="Jardín con plantas y enredaderas" loading="lazy" width="1080" height="1350"><figcaption><b>El jardín</b><span>Entre plantas y enredaderas.</span></figcaption></figure>
+      <figure class="esp rv" style="--i:2"><img src="assets/musica.jpg" alt="Músicos en el jardín durante una comida" loading="lazy" width="1080" height="1350"><figcaption><b>Música en el jardín</b><span>Mariachi en una comida en el jardín.</span></figcaption></figure>
+    </div>
+  </section>
+
+  <section class="reservar dark" id="reservar">
+    <div class="wrap res-grid">
+      <div>
+        <span class="tag rv">Reservaciones</span>
+        <h2 class="rv" style="--i:1">Te guardamos <em>una mesa</em></h2>
+        <p class="intro rv" style="--i:2">Las reservaciones son por teléfono, todos los días de 8 a.m. a 10:30 p.m.</p>
+        <ol class="steps rv" style="--i:3">
+          <li>Ten a la mano el día, la hora y cuántos vienen.</li>
+          <li>Diles si prefieres jardín, terraza o adentro.</li>
+          <li>Llama al 618 143 6389.</li>
+        </ol>
+      </div>
+      <div class="form callcard rv" style="--i:2">
+        <p class="cc-k">Para reservar, llama</p>
+        <p class="cc-num">618 143 6389</p>
+        <a class="btn btn-bosque" href="tel:+526181436389"><svg><use href="#tel"/></svg>Llamar ahora</a>
+        <p class="fine">Abierto todos los días de 8 a.m. a 10:30 p.m.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="visita" id="visita">
+    <div class="wrap vis-grid">
+      <div>
+        <span class="tag rv">Visítanos</span>
+        <h2 class="rv" style="--i:1">Calle Nogal 315, <em>Centro</em></h2>
+        <div class="hours rv" style="--i:2" id="hours">
+          <div data-d="1"><b>Lunes</b><span>8:00 a.m. a 10:30 p.m.</span></div>
+          <div data-d="2"><b>Martes</b><span>8:00 a.m. a 10:30 p.m.</span></div>
+          <div data-d="3"><b>Miércoles</b><span>8:00 a.m. a 10:30 p.m.</span></div>
+          <div data-d="4"><b>Jueves</b><span>8:00 a.m. a 10:30 p.m.</span></div>
+          <div data-d="5"><b>Viernes</b><span>8:00 a.m. a 10:30 p.m.</span></div>
+          <div data-d="6"><b>Sábado</b><span>8:00 a.m. a 10:30 p.m.</span></div>
+          <div data-d="0"><b>Domingo</b><span>8:00 a.m. a 10:30 p.m.</span></div>
+        </div>
+        <div class="info rv" style="--i:3">
+          <span>Calle Nogal 315, Zona Centro, 34000 Durango, Dgo.</span>
+          <span>Teléfono: <a href="tel:+526181436389">618 143 6389</a></span>
+        </div>
+        <div class="social rv" style="--i:4">
+          <a href="tel:+526181436389" aria-label="Llamar a Casa Nogal"><svg><use href="#tel"/></svg></a>
+          <a href="https://www.facebook.com/restaurantecasanogal" target="_blank" rel="noopener" aria-label="Facebook de Casa Nogal"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M14 8V6.5c0-.7.4-1 1-1h2V2h-3c-2.8 0-4 1.8-4 4.3V8H8v3.5h2V22h4V11.5h2.7L17 8Z"/></svg></a>
+          <a href="https://www.instagram.com/casa.nogall" target="_blank" rel="noopener" aria-label="Instagram de Casa Nogal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".8" fill="currentColor"/></svg></a>
+          <a href="https://www.google.com/maps/search/?api=1&amp;query=Casa%20Nogal%20Durango&amp;query_place_id=ChIJqRhLEkrJm4YR5UP0EIOKtqw" target="_blank" rel="noopener" aria-label="Abrir en Google Maps"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M12 21s-7-6.2-7-12a7 7 0 0 1 14 0c0 5.8-7 12-7 12Z"/><circle cx="12" cy="9" r="2.5"/></svg></a>
+        </div>
+      </div>
+      <div class="map rv" style="--i:2"><iframe title="Mapa: Casa Nogal, Calle Nogal 315, Centro de Durango" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://maps.google.com/maps?q=Casa%20Nogal%2C%20C.%20Nogal%20315%2C%20Zona%20Centro%2C%2034000%20Durango%2C%20Dgo.&amp;z=17&amp;output=embed"></iframe></div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="foot">
+    <a class="logo" href="#inicio" aria-label="Casa Nogal, volver arriba"></a>
+    <span>Calle Nogal 315, Zona Centro, Durango · Todos los días, 8 a.m. a 10:30 p.m. · <a href="tel:+526181436389">618 143 6389</a></span>
+  </div>
+</footer>
+
+<a class="fab" id="fab" href="#reservar"><svg viewBox="0 0 24 24"><use href="#leaf"/></svg>Reservar mesa</a>
+
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Foto de la galería" hidden>
+  <img id="lbImg" alt="">
+  <p id="lbCap"></p>
+  <button class="x" type="button" aria-label="Cerrar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+  <button class="pv" type="button" aria-label="Foto anterior"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M15 5l-7 7 7 7"/></svg></button>
+  <button class="nx" type="button" aria-label="Foto siguiente"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M9 5l7 7-7 7"/></svg></button>
+</div>
+
+<script>
+(() => {
+const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
+const clamp = (v, lo, hi) => Math.min(hi, Math.max(lo, v));
+const RM = matchMedia('(prefers-reduced-motion: reduce)');
+
+/* ---------- abierto o cerrado, hora de Durango ---------- */
+function now() {
+  const p = Object.fromEntries(new Intl.DateTimeFormat('en-US', { timeZone: 'America/Mexico_City', weekday: 'short', hour: 'numeric', minute: 'numeric', hourCycle: 'h23' }).formatToParts(new Date()).map(x => [x.type, x.value]));
+  return { d: ['Sun','Mon','Tue','Wed','Thu','Fri','Sat'].indexOf(p.weekday), h: +p.hour + (+p.minute) / 60 };
+}
+function updateStatus() {
+  const { d, h } = now(), st = $('#status'), tx = $('#statusTxt');
+  const open = h >= 8 && h < 22.5;
+  st.classList.toggle('open', open); st.classList.toggle('closed', !open);
+  tx.textContent = open ? 'Abierto ahora · hasta las 10:30 p.m.' : (h < 8 ? 'Abrimos hoy a las 8 a.m.' : 'Cerrado ahora · abrimos mañana a las 8 a.m.');
+  $$('#hours [data-d]').forEach(r => r.classList.toggle('today', +r.dataset.d === d));
+}
+updateStatus(); setInterval(updateStatus, 60000);
+
+/* ---------- el nogal: se dibuja con código ---------- */
+const svg = $('#tree'), NS = 'http://www.w3.org/2000/svg';
+let seed = 7; const rnd = () => { seed = (seed * 16807) % 2147483647; return (seed - 1) / 2147483646; };
+const branches = [], leaves = [], nuts = [];
+const MAXD = 5;
+function grow(x, y, len, ang, d) {
+  const a = ang * Math.PI / 180, ex = x + Math.cos(a) * len, ey = y + Math.sin(a) * len;
+  const bend = (rnd() - .5) * len * .35, mx = (x + ex) / 2 + Math.cos(a + Math.PI / 2) * bend, my = (y + ey) / 2 + Math.sin(a + Math.PI / 2) * bend;
+  branches.push({ d: `M${x.toFixed(1)} ${y.toFixed(1)}Q${mx.toFixed(1)} ${my.toFixed(1)} ${ex.toFixed(1)} ${ey.toFixed(1)}`, depth: d, w: Math.max(.9, 13 * Math.pow(.62, d)) });
+  if (d >= MAXD) { leaves.push({ x: ex, y: ey, ang: ang + (rnd() - .5) * 40, d }); if (rnd() < .22) nuts.push({ x: ex + (rnd() - .5) * 14, y: ey + 6 + rnd() * 8 }); return; }
+  if (d >= 4 && rnd() < .5) leaves.push({ x: (x + ex) / 2, y: (y + ey) / 2, ang: ang + (rnd() < .5 ? -55 : 55), d });
+  const kids = d < 1 ? 3 : (rnd() < .75 ? 2 : 3);
+  for (let k = 0; k < kids; k++) {
+    const spread = d === 0 ? 34 : 26 + rnd() * 14;
+    const na = ang + (k - (kids - 1) / 2) * spread + (rnd() - .5) * 12;
+    grow(ex, ey, len * (.68 + rnd() * .1), d === 0 ? clamp(na, -160, -20) : na, d + 1);
+  }
+}
+grow(400, 790, 210, -90, 0);
+const frag = document.createDocumentFragment();
+branches.forEach(b => {
+  const p = document.createElementNS(NS, 'path'); p.setAttribute('d', b.d); p.setAttribute('class', 'br'); p.setAttribute('pathLength', '1'); p.style.strokeWidth = b.w; frag.appendChild(p); b.el = p;
+  b.start = b.depth * .085 + rnd() * .03; b.dur = .13;
+});
+const leafD = 'M0 0Q9 -5 18 0Q9 5 0 0Z';
+leaves.forEach((l, i) => {
+  const g = document.createElementNS(NS, 'g'); g.setAttribute('transform', `translate(${l.x.toFixed(1)} ${l.y.toFixed(1)}) rotate(${l.ang.toFixed(0)})`);
+  // hoja compuesta de nogal: folíolos en pares a lo largo de un eje
+  const q = document.createElementNS(NS, 'g'); q.setAttribute('class', 'lf-g');
+  [0, 10].forEach((o, j) => {
+    [-1, 1].forEach(s => { const e = document.createElementNS(NS, 'path'); e.setAttribute('d', leafD); e.setAttribute('class', 'lf'); e.setAttribute('transform', `translate(${o} 0) rotate(${s * 38}) scale(${1 - j * .12})`); q.appendChild(e); });
+  });
+  const tip = document.createElementNS(NS, 'path'); tip.setAttribute('d', leafD); tip.setAttribute('class', 'lf'); tip.setAttribute('transform', 'translate(16 0) scale(.95)'); q.appendChild(tip);
+  g.appendChild(q); frag.appendChild(g);
+  l.parts = [...q.children]; l.start = .52 + (i / leaves.length) * .26 + rnd() * .04;
+});
+nuts.forEach((n, i) => { const c = document.createElementNS(NS, 'circle'); c.setAttribute('cx', n.x.toFixed(1)); c.setAttribute('cy', n.y.toFixed(1)); c.setAttribute('r', '4.2'); c.setAttribute('class', 'nut'); frag.appendChild(c); n.el = c; n.start = .8 + (i / Math.max(1, nuts.length)) * .1; });
+svg.appendChild(frag);
+
+const hero = $('.hero'), arch = $('.arch'), cap = $('#cap'), hint = $('#hint');
+let lastDraw = -1;
+function draw(p) {
+  if (Math.abs(p - lastDraw) < .0015) return; lastDraw = p;
+  branches.forEach(b => { const v = 1 - clamp((p - b.start) / b.dur, 0, 1); if (b.v !== v) { b.v = v; b.el.style.strokeDashoffset = v; } });
+  leaves.forEach(l => { const v = clamp((p - l.start) / .08, 0, 1); if (l.v !== v) { l.v = v; l.parts.forEach(e => e.style.opacity = v); } });
+  nuts.forEach(n => { const v = clamp((p - n.start) / .06, 0, 1); if (n.v !== v) { n.v = v; n.el.style.opacity = v; } });
+  arch.style.setProperty('--ph', clamp((p - .7) / .22, 0, 1).toFixed(3));
+  cap.classList.toggle('on', p > .9);
+  hint.style.opacity = p > .05 ? 0 : 1;
+}
+function heroProgress() { const r = hero.getBoundingClientRect(), span = r.height - innerHeight; return span > 0 ? clamp(-r.top / span, 0, 1) : 0; }
+let target = 0, shown = 0, rafId = null, lastTick = 0, onScreen = true;
+function tick(t) {
+  const dt = Math.min(100, t - (lastTick || t)); lastTick = t;
+  shown += (target - shown) * (1 - Math.pow(1 - .12, dt / 16.667));
+  if (Math.abs(target - shown) < .0005) { shown = target; rafId = null; lastTick = 0; } else rafId = requestAnimationFrame(tick);
+  draw(shown);
+}
+function onScroll() { target = heroProgress(); if (rafId === null && onScreen) rafId = requestAnimationFrame(tick); }
+new IntersectionObserver(es => { onScreen = es[0].isIntersecting; if (onScreen) onScroll(); }).observe(hero);
+const GATES = ['(max-width: 720px)','(orientation: portrait) and (max-width: 1024px)','(orientation: portrait) and (pointer: coarse)','(orientation: landscape) and (pointer: coarse) and (max-height: 560px)','(prefers-reduced-motion: reduce)'];
+let scrubOn = null;
+function applyHeroMode() {
+  const stat = GATES.some(q => matchMedia(q).matches);
+  if (scrubOn !== null && stat === !scrubOn) return;
+  if (stat) { scrubOn = false; removeEventListener('scroll', onScroll); if (rafId !== null) { cancelAnimationFrame(rafId); rafId = null; } lastDraw = -1; draw(1); }
+  else { scrubOn = true; addEventListener('scroll', onScroll, { passive: true }); target = shown = heroProgress(); lastDraw = -1; draw(shown); }
+}
+GATES.forEach(q => matchMedia(q).addEventListener('change', applyHeroMode));
+
+/* ---------- navegación y botón flotante ---------- */
+const nav = $('.nav'), fab = $('#fab'), resv = $('#reservar');
+let navSolid = null, fabOn = null;
+function onPageScroll() {
+  const y = scrollY, solid = y > 40;
+  if (solid !== navSolid) { navSolid = solid; nav.classList.toggle('solid', solid); }
+  const r = resv.getBoundingClientRect();
+  const on = y > innerHeight * 1.4 && !(r.top < innerHeight * .75 && r.bottom > innerHeight * .25);
+  if (on !== fabOn) { fabOn = on; fab.classList.toggle('on', on); }
+}
+addEventListener('scroll', onPageScroll, { passive: true });
+document.addEventListener('visibilitychange', () => document.body.classList.toggle('paused', document.hidden));
+
+/* ---------- entradas ---------- */
+const io = new IntersectionObserver(es => es.forEach(e => {
+  if (!e.isIntersecting) return; e.target.classList.add('in'); io.unobserve(e.target);
+  e.target.querySelectorAll('[data-count]').forEach(countUp);
+}), { threshold: .06, rootMargin: '0px 0px -6% 0px' });
+$$('main > section:not(.hero)').forEach(s => io.observe(s));
+function countUp(el) {
+  const end = parseFloat(el.dataset.count), dec = +el.dataset.dec || 0;
+  if (RM.matches) { el.textContent = end.toFixed(dec); return; }
+  const t0 = performance.now();
+  const step = t => { const k = Math.min(1, (t - t0) / 1500); el.textContent = (end * (1 - Math.pow(1 - k, 3))).toFixed(dec); if (k < 1) requestAnimationFrame(step); };
+  requestAnimationFrame(step);
+}
+
+/* ---------- galería: filtros y visor ---------- */
+const tiles = $$('#bento button');
+$$('.chip').forEach(c => c.addEventListener('click', () => {
+  $$('.chip').forEach(x => x.setAttribute('aria-pressed', String(x === c)));
+  tiles.forEach(t => { const show = c.dataset.f === 'todo' || t.dataset.g === c.dataset.f; t.classList.toggle('out', !show); t.classList.remove('fadein'); if (show) { void t.offsetWidth; t.classList.add('fadein'); } });
+}));
+const lb = $('#lb'), lbImg = $('#lbImg'), lbCap = $('#lbCap');
+let cur = 0, lastFocus = null;
+const visible = () => tiles.filter(t => !t.classList.contains('out'));
+function openLb(i) { const v = visible(); cur = (i + v.length) % v.length; const t = v[cur], im = t.querySelector('img'); lbImg.src = im.src; lbImg.alt = im.alt; lbCap.textContent = t.dataset.cap; if (lb.hidden) { lastFocus = document.activeElement; lb.hidden = false; document.body.style.overflow = 'hidden'; lb.querySelector('.x').focus(); } }
+function closeLb() { lb.hidden = true; document.body.style.overflow = ''; if (lastFocus) lastFocus.focus(); }
+tiles.forEach(t => t.addEventListener('click', () => openLb(visible().indexOf(t))));
+lb.querySelector('.x').addEventListener('click', closeLb);
+lb.querySelector('.pv').addEventListener('click', () => openLb(cur - 1));
+lb.querySelector('.nx').addEventListener('click', () => openLb(cur + 1));
+lb.addEventListener('click', e => { if (e.target === lb) closeLb(); });
+addEventListener('keydown', e => { if (lb.hidden) return; if (e.key === 'Escape') closeLb(); if (e.key === 'ArrowRight') openLb(cur + 1); if (e.key === 'ArrowLeft') openLb(cur - 1); });
+
+/* ---------- menú ---------- */
+const mtabs = $$('.mtab');
+function selectTab(tab, focus) {
+  mtabs.forEach(t => { const on = t === tab; t.setAttribute('aria-selected', String(on)); t.tabIndex = on ? 0 : -1; const p = document.getElementById(t.getAttribute('aria-controls')); p.hidden = !on; p.classList.toggle('show', on); });
+  if (focus) tab.focus();
+}
+mtabs.forEach((t, i) => {
+  t.addEventListener('click', () => selectTab(t));
+  t.addEventListener('keydown', e => { const k = e.key; if (['ArrowDown','ArrowRight','ArrowUp','ArrowLeft'].includes(k)) { e.preventDefault(); const dir = (k === 'ArrowDown' || k === 'ArrowRight') ? 1 : -1; selectTab(mtabs[(i + dir + mtabs.length) % mtabs.length], true); } });
+});
+
+RM.addEventListener('change', applyHeroMode);
+applyHeroMode(); onPageScroll();
+})();
+</script>
+</body>
+</html>
